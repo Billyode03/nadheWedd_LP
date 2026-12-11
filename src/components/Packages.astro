@@ -86,6 +86,74 @@ import { waPackageLink } from '../lib/whatsapp';
       }
     </ul>
 
+    <div id="paket-undangan" class="mx-auto mt-20 max-w-5xl scroll-mt-24">
+      <div class="text-center">
+        <p class="eyebrow text-gold-deep">{packages.invitation.eyebrow}</p>
+        <h3 class="mt-3 text-[1.9rem] leading-tight text-maroon sm:text-[2.2rem]">{packages.invitation.title}</h3>
+        <p class="mx-auto mt-3 max-w-xl text-[0.95rem] leading-relaxed text-warm-gray">{packages.invitation.intro}</p>
+      </div>
+
+      <ul class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          packages.invitation.items.map((p) => (
+            <li
+              class:list={[
+                'relative flex flex-col rounded-[1.75rem] p-7',
+                p.featured ? 'maroon-surface shadow-[0_34px_60px_-30px_rgb(94_20_20/0.95)] ring-1 ring-gold/60' : 'frame-inset',
+              ]}
+            >
+              <p class:list={['eyebrow', p.featured ? 'text-champagne' : 'text-gold-deep']}>Undangan Digital</p>
+              <h4 class:list={['mt-2 font-display text-[1.6rem] leading-snug', p.featured ? 'text-ivory' : 'text-maroon']}>{p.name}</h4>
+
+              <p class="mt-4 flex flex-wrap items-baseline gap-x-2">
+                <span
+                  class:list={[
+                    'text-[1.85rem] font-medium leading-none tracking-tight tabular-nums',
+                    p.featured ? 'text-ivory' : 'text-maroon',
+                  ]}
+                >
+                  {p.price}
+                </span>
+                <span class:list={['text-[0.8rem]', p.featured ? 'text-ivory/75' : 'text-warm-gray']}>
+                  {packages.priceUnit}
+                </span>
+              </p>
+
+              <div class:list={['mt-6 flex-1 border-t pt-6', p.featured ? 'border-champagne/25' : 'border-gold/25']}>
+                {p.includes && (
+                  <p class:list={['mb-3 text-[0.85rem] font-medium', p.featured ? 'text-champagne' : 'text-gold-deep']}>
+                    {p.includes}, plus:
+                  </p>
+                )}
+                <ul class="space-y-2.5 text-[0.88rem] leading-snug">
+                  {p.items.map((item) => (
+                    <li class:list={['flex gap-2.5', p.featured ? 'text-ivory/90' : 'text-ink/85']}>
+                      <Icon
+                        name="check"
+                        class:list={['mt-0.5 h-4 w-4 shrink-0', p.featured ? 'text-champagne' : 'text-gold-deep']}
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <a
+                href={waPackageLink(`Undangan Digital ${p.name}`)}
+                target="_blank"
+                rel="noopener"
+                class:list={['btn mt-8 w-full', p.featured ? 'btn-gold' : 'btn-primary']}
+              >
+                <Icon name="whatsapp" class="h-4 w-4" />
+                {packages.ctaLabel}
+                <span class="sr-only">: Undangan Digital {p.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
     <div class="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
       {
         [packages.single, packages.addons].map((group) => (

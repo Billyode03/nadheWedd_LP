@@ -83,12 +83,27 @@ const ok = (name, pass, info = '') => results.push(`${pass ? 'PASS' : 'FAIL'}  $
   const live = links.filter((l) => /vercel\.app|nadhe-wedd/.test(l.href));
   ok('no link to live invitation', live.length === 0);
   ok('exactly one h1', (await page.locator('h1').count()) === 1);
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const types = ld['@graph'].map((n) => n['@type']).join(',');
+  ok('JSON-LD: Organization, WebSite, WebPage, Service, FAQPage', types === 'Organization,WebSite,WebPage,Service,FAQPage', types);
+  const ldPrices = ld['@graph'].find((n) => n['@type'] === 'Service').hasOfferCatalog.itemListElement.map((o) => o.price);
+  ok('JSON-LD prices match page', JSON.stringify(ldPrices) === JSON.stringify([399000, 1199000, 1449000, 2699000]), ldPrices.join(','));
+  ok('JSON-LD FAQ matches page', ld['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity.length === (await d.count()));
+  const head = await page.evaluate(() => ({
+    canonical: document.querySelector('link[rel=canonical]')?.href,
+    og: document.querySelector('meta[property="og:image"]')?.content,
+    robots: document.querySelector('meta[name=robots]')?.content,
+  }));
+  ok('canonical + absolute og:image', /^https:\/\//.test(head.canonical) && /^https:\/\/.+\/og-image\.png$/.test(head.og), `${head.canonical} ${head.og}`);
+  ok('indexable', head.robots.startsWith('index'));
   const prices = await page.locator('#paket > div > ul > li').evaluateAll((lis) => lis.map((li) => li.querySelector('h3').textContent.trim() + ' ' + li.querySelector('.tabular-nums').textContent.trim()));
   ok('package prices', JSON.stringify(prices) === JSON.stringify(['Essential Rp 399.000', 'Elegant Rp 1.199.000', 'Signature Rp 1.449.000', 'Signature Plus Rp 2.699.000']), prices.join(' · '));
   const sig = page.locator('#paket > div > ul > li').nth(2);
   ok('Signature featured + "Paling Lengkap"', (await sig.getAttribute('class')).includes('maroon-surface') && (await sig.textContent()).includes('Paling Lengkap'));
   const ctas = await page.locator('#paket a[href^="https://wa.me/"]').evaluateAll((as) => as.map((a) => a.textContent.trim().replace(/\s+/g, ' ')));
-  ok('4 "Pesan Paket Ini" CTAs', ctas.length === 4 && ctas.every((t) => t.startsWith('Pesan Paket Ini')), ctas.join(' | '));
+  ok('6 "Pesan Paket Ini" CTAs (4 paket + 2 undangan)', ctas.length === 6 && ctas.every((t) => t.startsWith('Pesan Paket Ini')), ctas.join(' | '));
+  const inv = await page.locator('#paket-undangan > ul > li').evaluateAll((lis) => lis.map((li) => li.querySelector('h4').textContent.trim() + ' ' + li.querySelector('.tabular-nums').textContent.trim()));
+  ok('invitation prices', JSON.stringify(inv) === JSON.stringify(['Basic Rp 149.000', 'Premium Rp 399.000']), inv.join(' · '));
   await page.close();
 }
 console.log(results.join('\n'));

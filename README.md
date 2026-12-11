@@ -23,7 +23,7 @@ showcase tabs, benefits, timeline and the "Implementasi Perdana" section. Copy m
 | --- | --- |
 | Change a price | `packages.items[n].price` / `savings`, `packages.single`, `packages.addons` (keep `kit/PRODUCT-FACTS.md` in sync) |
 | Add a demo URL | `demoUrls.undangan` / `demoUrls.bukuTamu` (empty = "Minta demo via WhatsApp") |
-| Set the domain | `src/config/site-url.ts` → `SITE_URL`. This enables canonical, `og:url`, absolute OG image, `robots.txt` and `sitemap.xml` |
+| Domain / SEO | Default `https://nadhewedd.com` in `src/config/site-url.ts` (overridden by the `SITE_URL` env var, then Vercel's production domain). Launch steps: [docs/LAUNCH.md](docs/LAUNCH.md) |
 | After the wedding (03 Nov 2026) | `firstImplementation.status = 'done'` and fill `copyAfter` |
 | Swap florals/ornaments | `src/assets/index.ts` (the only place they are imported) |
 

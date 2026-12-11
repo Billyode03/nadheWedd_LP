@@ -1,4 +1,4 @@
-// Renders public/og-image.png (1200×630) and public/apple-touch-icon.png (180×180)
+// Renders public/og-image.png (1200×630), apple-touch-icon.png (180×180) and icon-192/512.png
 // from the brand tokens, using the self-hosted fonts. Run: npm run og
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
@@ -47,5 +47,13 @@ await page.setViewportSize({ width: 180, height: 180 });
 await page.setContent(icon);
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: 'public/apple-touch-icon.png' });
+// Manifest / JSON-LD logo icons: same 180px artwork, rendered at a higher device scale.
+for (const size of [192, 512]) {
+  const iconPage = await browser.newPage({ viewport: { width: 180, height: 180 }, deviceScaleFactor: size / 180 });
+  await iconPage.setContent(icon);
+  await iconPage.evaluate(() => document.fonts.ready);
+  await iconPage.screenshot({ path: `public/icon-${size}.png` });
+  await iconPage.close();
+}
 await browser.close();
-console.log('og-image.png + apple-touch-icon.png written');
+console.log('og-image.png, apple-touch-icon.png, icon-192.png, icon-512.png written');

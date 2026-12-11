@@ -15,6 +15,8 @@ export const brand = {
   parent: 'NadheStudio',
   parentUrl: 'https://nadhestudio.id/',
   tagline: 'Digital Wedding Experience',
+  /** Official social profiles (full URLs) once they exist, e.g. Instagram. Used in JSON-LD. */
+  sameAs: [] as string[],
   coreMessage: 'Semua Momen Pernikahan, Terhubung dalam Satu Pengalaman Digital.',
   supporting:
     'Dari undangan pertama hingga kenangan terakhir, NadheWedd membantu menghadirkan pengalaman pernikahan yang lebih praktis, elegan, dan berkesan.',
@@ -23,8 +25,12 @@ export const brand = {
 export const seo = {
   title: 'NadheWedd — Undangan Digital, Buku Tamu QR & Wedding Album',
   description:
-    'NadheWedd menghadirkan undangan digital, buku tamu QR Code, dan album foto pernikahan dalam satu pengalaman digital yang elegan.',
+    'NadheWedd menghadirkan undangan digital, buku tamu QR Code, dan album foto pernikahan dalam satu pengalaman digital yang elegan. Paket mulai Rp 399.000.',
   ogImage: '/og-image.png',
+  ogImageAlt: 'NadheWedd by NadheStudio — Digital Wedding Experience',
+  /** Paste only the content="…" value from Google Search Console / Bing Webmaster (HTML tag method). */
+  googleSiteVerification: '',
+  bingSiteVerification: '',
 };
 
 /* ------------------------------------------------------------------ WhatsApp */
@@ -423,11 +429,47 @@ export const packages = {
       ],
     },
   ] satisfies Package[] as Package[],
+  /** Stand-alone invitation packages (owner, 2026-12-12). Not part of the Essential–Signature Plus packages. */
+  invitation: {
+    eyebrow: 'Undangan Saja',
+    title: 'Paket Undangan Digital',
+    intro: 'Hanya butuh undangan digital? Pilih Basic atau Premium.',
+    items: [
+      {
+        name: 'Basic',
+        price: 'Rp 149.000',
+        items: [
+          'Sampul dengan nama tiap tamu',
+          '3 tema warna & 3 gaya tata letak',
+          'Profil mempelai, info akad & resepsi',
+          'Hitung mundur hari H',
+          'Musik latar (bebas royalti)',
+          'RSVP & ucapan tamu',
+          'Tombol Google Maps',
+          'Amplop digital: transfer rekening',
+          '1x revisi, link aktif 3 bulan',
+        ],
+      },
+      {
+        name: 'Premium',
+        price: 'Rp 399.000',
+        includes: 'Semua fitur Basic',
+        items: [
+          'Kisah cinta',
+          'Ornamen bunga bergerak',
+          'Rute dari rumah tamu ke lokasi',
+          'QRIS di amplop digital',
+          '2x revisi, link aktif 6 bulan',
+        ],
+        featured: true,
+      },
+    ] satisfies Package[] as Package[],
+  },
   single: {
     title: 'Layanan Satuan',
     items: [
       { name: 'Undangan Basic', price: 'Rp 149.000' },
-      { name: 'Undangan Premium', price: 'Rp 349.000–499.000' },
+      { name: 'Undangan Premium', price: 'Rp 399.000' },
       { name: 'Buku Tamu Digital', price: 'Rp 799.000–1.500.000' },
       { name: 'Web Album', price: 'Rp 149.000–249.000' },
       { name: 'Frame Studio (tambahan Web Album)', price: '+ Rp 75.000' },

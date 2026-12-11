@@ -1,0 +1,15 @@
+{
+  "name": "NadheWedd by NadheStudio",
+  "short_name": "NadheWedd",
+  "description": "Undangan digital, buku tamu QR, dan Web Album pernikahan.",
+  "lang": "id",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff7eb",
+  "theme_color": "#7a1b1b",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
