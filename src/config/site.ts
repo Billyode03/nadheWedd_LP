@@ -6,7 +6,7 @@
  * Domain: see ./site-url.ts.
  */
 import type { ImageMetadata } from 'astro';
-import { screenshots, couple } from '../assets';
+import { screenshots, couple, clientShots } from '../assets';
 
 export { SITE_URL } from './site-url';
 
@@ -353,6 +353,39 @@ export const firstImplementation = {
     { src: screenshots.sampul, alt: 'Sampul undangan Naubill & Dhea dengan nama tamu contoh', device: 'phone' as const },
     { src: screenshots.dashboard, alt: 'Dashboard buku tamu Naubill & Dhea dengan data tamu contoh', device: 'laptop' as const },
   ],
+};
+
+/* -------------------------------------------------------------- Portofolio */
+
+export type PortfolioItem = {
+  names: string;
+  date: string;
+  /** Template name and one line about the look. */
+  theme: string;
+  description: string;
+  /** Centre phone first, then left and right. */
+  screenshots: [ImageMetadata, ImageMetadata, ImageMetadata];
+  /** Public demo of the same template. Never the couple's own link: it takes real RSVPs and shows their bank account. */
+  demoUrl: string;
+};
+
+/** Real client invitations. Add a couple only with their permission; newest first. Empty list = section hidden. */
+export const portfolio = {
+  eyebrow: 'Portofolio',
+  title: 'Undangan yang Kami Siapkan',
+  intro: 'Setiap undangan disesuaikan dengan cerita dan adat kedua mempelai.',
+  demoLabel: 'Lihat Contoh Tema Ini',
+  items: [
+    {
+      names: 'Indry & Mondi',
+      date: '13 Januari 2027',
+      theme: 'Bugis Emerald',
+      description:
+        'Nuansa adat Bugis dalam hijau zamrud dan emas, dengan ilustrasi pasangan berbusana adat serta rangkaian bunga putih.',
+      screenshots: [clientShots.indryMondi.sampul, clientShots.indryMondi.hero, clientShots.indryMondi.hitungMundur],
+      demoUrl: 'https://invite.nadhewedd.com/contoh-bugis-emerald/',
+    },
+  ] as PortfolioItem[],
 };
 
 /* ---------------------------------------------------------- Paket & Harga */
