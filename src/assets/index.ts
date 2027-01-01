@@ -19,6 +19,11 @@ import goldDivider03 from './ornaments/gold-divider-03.png';
 import coupleHero from './illustrations/couple-hero.png';
 import monogramND from './ornaments/monogram-nd.png';
 
+// Client invitations shown in the portfolio (sample guest name) — only with the couple's permission
+import imSampul from './portfolio/indry-mondi-sampul.webp';
+import imHero from './portfolio/indry-mondi-hero.webp';
+import imHitung from './portfolio/indry-mondi-hitung-mundur.webp';
+
 // Product screenshots (real UI, fictional demo guests)
 import ssSampul from './screenshots/01-undangan-sampul-mobile.png';
 import ssHero from './screenshots/02-undangan-hero-mobile.png';
@@ -63,6 +68,10 @@ export const ornaments = {
 export const couple = {
   hero: coupleHero,
   monogram: monogramND,
+};
+
+export const clientShots = {
+  indryMondi: { sampul: imSampul, hero: imHero, hitungMundur: imHitung },
 };
 
 export const screenshots = {

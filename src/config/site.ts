@@ -6,7 +6,7 @@
  * Domain: see ./site-url.ts.
  */
 import type { ImageMetadata } from 'astro';
-import { screenshots, couple } from '../assets';
+import { screenshots, couple, clientShots } from '../assets';
 
 export { SITE_URL } from './site-url';
 
@@ -25,7 +25,7 @@ export const brand = {
 export const seo = {
   title: 'NadheWedd — Undangan Digital, Buku Tamu QR & Wedding Album',
   description:
-    'NadheWedd menghadirkan undangan digital, buku tamu QR Code, dan album foto pernikahan dalam satu pengalaman digital yang elegan. Paket mulai Rp 399.000.',
+    'NadheWedd menghadirkan undangan digital, buku tamu QR Code, dan album foto pernikahan dalam satu pengalaman digital yang elegan. Promo Grand Opening: undangan digital mulai Rp 100.000.',
   ogImage: '/og-image.png',
   ogImageAlt: 'NadheWedd by NadheStudio — Digital Wedding Experience',
   /** Paste only the content="…" value from Google Search Console / Bing Webmaster (HTML tag method). */
@@ -361,6 +361,39 @@ export const firstImplementation = {
   ],
 };
 
+/* -------------------------------------------------------------- Portofolio */
+
+export type PortfolioItem = {
+  names: string;
+  date: string;
+  /** Template name and one line about the look. */
+  theme: string;
+  description: string;
+  /** Centre phone first, then left and right. */
+  screenshots: [ImageMetadata, ImageMetadata, ImageMetadata];
+  /** Public demo of the same template. Never the couple's own link: it takes real RSVPs and shows their bank account. */
+  demoUrl: string;
+};
+
+/** Real client invitations. Add a couple only with their permission; newest first. Empty list = section hidden. */
+export const portfolio = {
+  eyebrow: 'Portofolio',
+  title: 'Undangan yang Kami Siapkan',
+  intro: 'Setiap undangan disesuaikan dengan cerita dan adat kedua mempelai.',
+  demoLabel: 'Lihat Contoh Tema Ini',
+  items: [
+    {
+      names: 'Indry & Mondi',
+      date: '13 Januari 2027',
+      theme: 'Bugis Emerald',
+      description:
+        'Nuansa adat Bugis dalam hijau zamrud dan emas, dengan ilustrasi pasangan berbusana adat serta rangkaian bunga putih.',
+      screenshots: [clientShots.indryMondi.sampul, clientShots.indryMondi.hero, clientShots.indryMondi.hitungMundur],
+      demoUrl: 'https://invite.nadhewedd.com/contoh-bugis-emerald/',
+    },
+  ] as PortfolioItem[],
+};
+
 /* ---------------------------------------------------------- Paket & Harga */
 
 export type Package = {
@@ -373,6 +406,12 @@ export type Package = {
   savings?: string;
   badge?: string;
   featured?: boolean;
+  /** Plain explanatory line above the item list (not a feature). */
+  note?: string;
+  /** Promo price while a promo runs; `price` is then shown struck through as the normal price. */
+  promoPrice?: string;
+  /** Short line under the promo price, e.g. 'Hemat Rp 49.000'. */
+  promoSavings?: string;
 };
 
 export const packages = {
@@ -385,6 +424,8 @@ export const packages = {
     {
       name: 'Essential',
       price: 'Rp 399.000',
+      /** Owner, 2026-12-18: same content as stand-alone Undangan Digital Premium (naming only). */
+      note: 'Isi sama dengan Undangan Digital Premium.',
       items: [
         'Undangan Digital Premium',
         'Nama tamu di setiap link',
@@ -406,14 +447,12 @@ export const packages = {
         'Check-in lewat kamera tablet',
         'Dashboard panitia & rekap kehadiran',
       ],
-      savings: 'Hemat ± Rp 200.000',
     },
     {
       name: 'Signature',
       price: 'Rp 1.449.000',
       includes: 'Semua isi Elegant',
       items: ['Web Album Foto Tamu', 'Frame Studio (6 bingkai)', 'Moderasi foto oleh panitia'],
-      savings: 'Hemat ± Rp 350.000',
       badge: 'Paling Lengkap',
       featured: true,
     },
@@ -434,10 +473,32 @@ export const packages = {
     eyebrow: 'Undangan Saja',
     title: 'Paket Undangan Digital',
     intro: 'Hanya butuh undangan digital? Pilih Basic atau Premium.',
+    /**
+     * Grand Opening promo (owner, 2026-12-17). Official text: keep it verbatim (prices written
+     * 'Rp 100.000' with a space, owner 2026-12-18). Only for stand-alone Undangan Basic & Premium.
+     * No end date yet. To end the promo: set `promo` to null (cards and Layanan Satuan then show
+     * the normal price again) and revert seo.description.
+     */
+    promo: {
+      title: 'GRAND OPENING PROMO NADHEWEDD',
+      lead: 'Nikmati harga spesial untuk 100 pemesan pertama!',
+      prices: ['Basic: Rp 100.000 (harga normal Rp 149.000)', 'Premium: Rp 299.000 (harga normal Rp 399.000)'],
+      /** Scope line, shown outside the S&K list (owner, 2026-12-18). */
+      scope: 'Promo berlaku untuk Paket Undangan Digital Basic & Premium.',
+      termsTitle: 'Syarat dan Ketentuan:',
+      terms: [
+        'Berlaku untuk 100 pemesanan pertama.',
+        'Harga promo berlaku untuk pemesanan baru.',
+        'Kuota dihitung berdasarkan pemesanan yang telah dikonfirmasi.',
+        'Promo tidak dapat digabungkan dengan promo lainnya.',
+      ],
+    } as { title: string; lead: string; prices: string[]; scope: string; termsTitle: string; terms: string[] } | null,
     items: [
       {
         name: 'Basic',
         price: 'Rp 149.000',
+        promoPrice: 'Rp 100.000',
+        promoSavings: 'Hemat Rp 49.000',
         items: [
           'Sampul dengan nama tiap tamu',
           '3 tema warna & 3 gaya tata letak',
@@ -453,6 +514,8 @@ export const packages = {
       {
         name: 'Premium',
         price: 'Rp 399.000',
+        promoPrice: 'Rp 299.000',
+        promoSavings: 'Hemat Rp 100.000',
         includes: 'Semua fitur Basic',
         items: [
           'Kisah cinta',
@@ -468,12 +531,12 @@ export const packages = {
   single: {
     title: 'Layanan Satuan',
     items: [
-      { name: 'Undangan Basic', price: 'Rp 149.000' },
-      { name: 'Undangan Premium', price: 'Rp 399.000' },
+      { name: 'Undangan Basic', price: 'Rp 149.000', promoOf: 'Basic' },
+      { name: 'Undangan Premium', price: 'Rp 399.000', promoOf: 'Premium' },
       { name: 'Buku Tamu Digital', price: 'Rp 799.000–1.500.000' },
       { name: 'Web Album', price: 'Rp 149.000–249.000' },
       { name: 'Frame Studio (tambahan Web Album)', price: '+ Rp 75.000' },
-    ],
+    ] as { name: string; price: string; /** Name of the `invitation` item whose promo price applies. */ promoOf?: string }[],
   },
   addons: {
     title: 'Add-on',
@@ -488,8 +551,8 @@ export const packages = {
   },
   notes: [
     'Harga per acara (akad dan resepsi di hari yang sama dihitung 1 acara).',
-    'Undangan aktif sampai 3 bulan setelah acara; album aktif 1 bulan dan bisa diperpanjang.',
-    'Sudah termasuk 2x revisi.',
+    'Jumlah revisi dan masa aktif undangan mengikuti paket.',
+    'Album aktif 1 bulan dan bisa diperpanjang.',
     'Musik bebas royalti atau pilihan klien.',
     'Data tamu dan foto dihapus setelah masa aktif berakhir.',
     'Transport operator untuk acara di luar kota menyesuaikan.',
@@ -540,7 +603,7 @@ export const faq = {
     },
     {
       q: 'Apakah fitur bisa dipesan terpisah?',
-      a: 'Bisa. Undangan, Buku Tamu Digital, dan Web Album tersedia sebagai layanan satuan — harganya ada di bagian Paket & Harga. Memesan dalam paket umumnya lebih hemat.',
+      a: 'Bisa. Undangan, Buku Tamu Digital, dan Web Album tersedia sebagai layanan satuan. Paket sudah mencakup layanan yang saling melengkapi; detail harga ada di bagian Paket & Harga.',
     },
     {
       q: 'Bagaimana cara memesan?',

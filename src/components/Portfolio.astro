@@ -1,0 +1,36 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import DeviceFrame from './DeviceFrame.astro';
+import { portfolio } from '../config/site';
+---
+
+{
+  portfolio.items.length > 0 && (
+    <section id="portofolio" class="paper-sand section overflow-hidden" aria-labelledby="portofolio-title">
+      <div class="container-page">
+        <SectionHeading id="portofolio-title" eyebrow={portfolio.eyebrow} title={portfolio.title} intro={portfolio.intro} />
+        <div class="mt-14 space-y-20">
+          {portfolio.items.map((item) => {
+            const [center, left, right] = item.screenshots;
+            return (
+              <article class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+                <div class="mx-auto flex w-full max-w-[34rem] items-center justify-center">
+                  <DeviceFrame src={left} alt={`Halaman pembuka undangan ${item.names}`} device="phone" sizes="(min-width: 640px) 160px, 29vw" class="w-[30%] rotate-[-4deg]" />
+                  <DeviceFrame src={center} alt={`Sampul undangan ${item.names} dengan nama tamu contoh`} device="phone" sizes="(min-width: 640px) 210px, 38vw" class="relative z-10 mx-[-3%] w-[40%]" />
+                  <DeviceFrame src={right} alt={`Hitung mundur di undangan ${item.names}`} device="phone" sizes="(min-width: 640px) 160px, 29vw" class="w-[30%] rotate-[4deg]" />
+                </div>
+                <div class="text-center lg:text-left">
+                  <p class="eyebrow text-gold-deep">Tema {item.theme}</p>
+                  <h3 class="mt-4 text-[1.9rem] leading-tight text-maroon sm:text-[2.3rem]">{item.names}</h3>
+                  <p class="mt-2 text-[0.95rem] text-warm-gray">{item.date}</p>
+                  <p class="mx-auto mt-5 max-w-md text-[1rem] leading-relaxed text-warm-gray lg:mx-0">{item.description}</p>
+                  <a href={item.demoUrl} target="_blank" rel="noopener" class="btn btn-outline mt-8">{portfolio.demoLabel}</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
